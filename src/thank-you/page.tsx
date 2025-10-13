@@ -1,15 +1,18 @@
 export default function ThankYouPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-center p-6">
-      <h1 className="text-4xl font-bold mb-4">Thank You!</h1>
-      <p className="text-lg max-w-xl mb-6">
-        Your booking form has been submitted and your deposit has been received successfully.
+    <div className="max-w-2xl mx-auto py-20 px-6 text-center">
+      <h1 className="text-4xl font-semibold mb-4">Thank You!</h1>
+      <p className="text-lg mb-6">
+        Your booking form has been received and your 20% deposit has been successfully paid.
+      </p>
+      <p>
+        We’ll be in touch soon to confirm the next steps and finalise your details.
       </p>
       <a
         href="/"
-        className="px-6 py-3 bg-black text-white rounded-2xl hover:opacity-80 transition"
+        className="inline-block mt-10 px-6 py-3 bg-black text-white rounded-2xl hover:bg-gray-800"
       >
-        Back to Home
+        Return to Homepage
       </a>
     </div>
   );
