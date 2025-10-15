@@ -24,3 +24,24 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* --- Dark-mode readability patch (layout-safe) --- */
+@media (prefers-color-scheme: dark) {
+  /* Keep the page light and text dark on iOS */
+  html, body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* Inputs sometimes get auto-inverted on iOS — pin them to light */
+  input, textarea, select, button {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important; /* iOS input text */
+    border-color: #e5e7eb !important;            /* keep your light borders */
+  }
+
+  /* Make “muted” text a little darker only in dark mode */
+  .text-gray-500, .text-neutral-500 { color: #374151 !important; } /* ~gray-700 */
+  .text-gray-600, .text-neutral-600 { color: #1f2937 !important; } /* ~gray-800 */
+}
+
