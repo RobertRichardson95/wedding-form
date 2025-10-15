@@ -1,26 +1,39 @@
-@import "tailwindcss";
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* --- Base styling (keep your site light look) --- */
+html, body {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* --- Dark Mode tweak only --- */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html, body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Force dark text in forms */
+  input, textarea, select, button {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+    border-color: #e5e7eb !important;
+  }
+
+  /* Make muted text darker */
+  .text-gray-500, .text-gray-600,
+  .text-neutral-500, .text-neutral-600 {
+    color: #222222 !important;
+  }
+
+  /* Optional: prevent link inversion */
+  a {
+    color: #111111 !important;
+  }
 }
